@@ -1,13 +1,17 @@
 "use client"
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import AddPage from './Add/page'
 
 function Cards() {
   const {t} = useTranslation()
-  return (
-    <main className='grid grid-cols-2 gap-6 mt-6'>
+  const [open ,setOpen] = useState(false)
 
-    <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px'>
+
+  return (
+    <main className='grid grid-cols-2 gap-6 mt-6  ' >
+
+    <section className='shadow-[0_0_4px_0_rgba(0,0,0,0.20)] p-4 rounded-3px cursor-pointer hover:border-primary hover:border' onClick={()=>setOpen(true)}>
       <div className='flex justify-between'>
 
         <div className='flex gap-1'>
@@ -49,6 +53,8 @@ function Cards() {
       </div>
 
     </section>
+
+    <AddPage open={open} setOpen={setOpen} />
 
       
     </main>
