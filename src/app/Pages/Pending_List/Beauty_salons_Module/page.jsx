@@ -1,10 +1,17 @@
 'use client'
 import MainLayout from '@/app/Components/MainLayout/MainLayout'
 import React from 'react'
+import TitleOfService from './TitleOfService'
+import Cards from './Cards'
 
 function Beauty_salons_ModulePage() {
   return (
-    <MainLayout>Beauty_salons_ModulePage</MainLayout>
+    <MainLayout>
+      <>
+        <TitleOfService />
+        <Cards />
+      </>
+    </MainLayout>
   )
 }
 
