@@ -1,9 +1,13 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import AddPage from './Add/page'
 
 function TitleOfService() {
   const {t} = useTranslation()
+
+  const [open ,setOpen] = useState(false)
+
   return (
     <>
       <div className='flex justify-between'>
@@ -23,12 +27,16 @@ function TitleOfService() {
 
         </div>
 
-        <button 
+        <button
+          onClick={()=>setOpen(true)}
           className='w-[15%] h-14 bg-primary text-white rounded-3px cursor-pointer '
         >
           {t('Add wait')}
         </button>
       </div>
+
+      <AddPage open={open} setOpen={setOpen} />
+
     </>
   )
 }
