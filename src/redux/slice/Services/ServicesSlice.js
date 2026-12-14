@@ -654,7 +654,7 @@ export const getSericesSalonThunk = createAsyncThunk(
   async (_ , { rejectWithValue }) => {
     try {
       const response = await getSericesSalon();
-      return response;
+      return response.data;
     } catch (error) {
       return rejectWithValue(
         error.response?.data || error.message

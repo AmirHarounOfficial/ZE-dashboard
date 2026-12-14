@@ -23,7 +23,7 @@ function Beauty_salonsPage() {
 
       <div className='flex flex-col gap-6'>
         <TitleOfService setOpenAdd={setOpenAdd} />
-        <Filter />
+        <Filter getSericesSalon={getSericesSalon}/>
         <Card />
       </div>
 
