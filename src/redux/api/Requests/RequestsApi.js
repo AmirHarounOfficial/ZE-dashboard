@@ -199,3 +199,8 @@ export const getBookingList = async (filters = {}) => {
 
   return response.data;
 };
+
+export const getBookingDetails = async(bookingID)=>{
+  const response = await API.get(`/provider/beauty-salons/bookings/${bookingID}`)
+  return response.data
+}

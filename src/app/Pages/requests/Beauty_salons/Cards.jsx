@@ -11,10 +11,10 @@ function Cards({ bookings = [], loading = false }) {
       document.documentElement.getAttribute('dir') === 'ltr');
 
   const [open, setOpen] = useState(false);
-  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
 
-  const handleOpenDetails = (booking) => {
-    setSelectedBooking(booking);
+  const handleOpenDetails = (id) => {
+    setSelectedId(id);
     setOpen(true);
   };
 
@@ -54,7 +54,7 @@ function Cards({ bookings = [], loading = false }) {
         <div className='w-full grid grid-cols-2 gap-4'>
           <button className='bg-primary text-white text-sm font-medium h-10 rounded-3px cursor-pointer'>{t('Service completion')}</button>
           <button
-            onClick={() => handleOpenDetails(booking)}
+            onClick={() => handleOpenDetails(booking?.id)}
             className='border border-[#7F7F7F66] text-[#7F7F7F66] text-sm font-medium h-10 rounded-3px cursor-pointer'
           >
             {t('the details')}
@@ -69,7 +69,7 @@ function Cards({ bookings = [], loading = false }) {
           <div className='w-full grid grid-cols-2 gap-4'>
             <button className='bg-primary text-white text-sm font-medium h-10 rounded-3px cursor-pointer'>{t('Attendance check-in')}</button>
             <button
-              onClick={() => handleOpenDetails(booking)}
+              onClick={() => handleOpenDetails(booking?.id)}
               className='border border-[#7F7F7F66] text-[#7F7F7F66] text-sm font-medium h-10 rounded-3px cursor-pointer'
             >
               {t('the details')}
@@ -106,7 +106,7 @@ function Cards({ bookings = [], loading = false }) {
     return (
       <div className='w-full'>
         <button
-          onClick={() => handleOpenDetails(booking)}
+          onClick={() => handleOpenDetails(booking?.id)}
           className='border border-[#7F7F7F66] text-[#7F7F7F66] text-sm font-medium w-full h-10 rounded-3px cursor-pointer'
         >
           {t('the details')}
@@ -177,7 +177,7 @@ function Cards({ bookings = [], loading = false }) {
         ))}
       </main>
 
-      <DetailsPage open={open} setOpen={setOpen} booking={selectedBooking} />
+      <DetailsPage open={open} setOpen={setOpen} id={selectedId} />
     </>
   )
 }
