@@ -1,4 +1,4 @@
-import { AcceptOrder, assignDriver, assignHandyman, changeBookingAction, changeStatus, confirmReservation, getAllBookingProperty, getAvailableHandymen, getBookingByID, getBookingByIdProperty, getBookings, getDrivers, getDrowpdownFilters, getHalls, getOrderById, getOrders, getPropertiesForFilter, getPropertyBookingById, getRejectionReasons, getReservations, getReservationsById, getRestaurantStatus, getViews, notifyUser, ReadyOrder, RejectOrder, rejectReservation, UpdateBooking } from "@/redux/api/Requests/RequestsApi";
+import { AcceptOrder, assignDriver, assignHandyman, changeBookingAction, changeStatus, confirmReservation, getAllBookingProperty, getAvailableHandymen, getBookingByID, getBookingByIdProperty, getBookingList, getBookings, getDrivers, getDrowpdownFilters, getHalls, getOrderById, getOrders, getPropertiesForFilter, getPropertyBookingById, getRejectionReasons, getReservations, getReservationsById, getRestaurantStatus, getViews, notifyUser, ReadyOrder, RejectOrder, rejectReservation, UpdateBooking } from "@/redux/api/Requests/RequestsApi";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 
@@ -324,6 +324,25 @@ export const ReadyOrderThunk = createAsyncThunk('requests/ReadyOrder' ,
 )
 
 
+//salon
+//************************************************* */
+
+
+export const getBookingListThunk = createAsyncThunk(
+  'request/getBookingList',
+  async (filters = {}, { rejectWithValue }) => {
+    try {
+      const response = await getBookingList(filters);
+      return response;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data || error.message
+      );
+    }
+  }
+);
+
+
 const initialState = {
   loading: false,
   error: null,
@@ -351,7 +370,9 @@ const initialState = {
   getOrders:[],
   getRestaurantStatus:null,
   getOrderById:null,
-  getDrivers:[]
+  getDrivers:[],
+
+  getBookingList:[]
 
 
 }
@@ -720,6 +741,20 @@ const RequestsSlice = createSlice({
         state.loading = false;
       })
       .addCase(ReadyOrderThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+
+      //getBookingListThunk
+      .addCase(getBookingListThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getBookingListThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getBookingList = action.payload;
+      })
+      .addCase(getBookingListThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
