@@ -357,5 +357,17 @@ export const getcatalog = async (params = {}) => {
   return response.data;
 }
 
+export const getteam = async (params = {}) => {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params || {}).filter(
+      ([, value]) => value !== undefined && value !== null && value !== ''
+    )
+  );
+  const response = await API.get('/provider/beauty-salons/team', {
+    params: cleanParams,
+  });
+  return response.data;
+}
+
 
 
