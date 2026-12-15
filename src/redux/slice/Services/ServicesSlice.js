@@ -651,9 +651,9 @@ export const deleteSeasonalPriceThunk = createAsyncThunk('services/deleteSeasona
 
 export const getSericesSalonThunk = createAsyncThunk(
   'request/getSericesSalon',
-  async (_ , { rejectWithValue }) => {
+  async (params = {}, { rejectWithValue }) => {
     try {
-      const response = await getSericesSalon();
+      const response = await getSericesSalon(params);
       return response.data;
     } catch (error) {
       return rejectWithValue(

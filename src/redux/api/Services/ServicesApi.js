@@ -333,8 +333,15 @@ export const deleteSeasonalPrice = async(id)=>{
 //salon
 //************************************************* */
 
-export const getSericesSalon = async()=>{
-  const response = await API.get('/provider/beauty-salons/services')
-  return response.data
+export const getSericesSalon = async (params = {}) => {
+  const cleanParams = Object.fromEntries(
+    Object.entries(params || {}).filter(
+      ([, value]) => value !== undefined && value !== null && value !== ''
+    )
+  );
+  const response = await API.get('/provider/beauty-salons/services', {
+    params: cleanParams,
+  });
+  return response.data;
 }
 
