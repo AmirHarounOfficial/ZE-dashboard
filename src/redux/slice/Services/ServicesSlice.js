@@ -1,4 +1,4 @@
-import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon, getcatalog, getteam, getEditDetails } from "@/redux/api/Services/ServicesApi";
+import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon, getcatalog, getteam, getEditDetails, editServices } from "@/redux/api/Services/ServicesApi";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 //Home-Car-****************************************************
@@ -693,6 +693,17 @@ export const getEditDetailsThunk = createAsyncThunk('services/getEditDetails',
       const response = await getEditDetails(id);
       return response.data;
     } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
+
+export const editServicesThunk = createAsyncThunk('service/editServices' ,
+  async({id, formData} , {rejectWithValue})=>{
+    try{
+      const response = await editServices(id, formData)
+      return response
+    }catch(error){
       return rejectWithValue(error.response?.data || error.message);
     }
   }
@@ -1584,6 +1595,18 @@ const servicesSlice = createSlice({
         state.getEditDetails = action.payload;
       })
       .addCase(getEditDetailsThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //editServicesThunk
+      .addCase(editServicesThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(editServicesThunk.fulfilled, (state, action) => {
+        state.loading = false;
+      })
+      .addCase(editServicesThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
