@@ -114,33 +114,25 @@ function Content() {
 
           <AnimatePresence>
             {open1 && (
-              <motion.ul
-                variants={dropdownVariants}
-                initial="hidden"
-                animate="visible"
-                exit="exit"
-                className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
-              >
-                {filteredOptions.length > 0 ? (
-                  filteredOptions.map((opt) => (
-                    <li
-                      key={opt}
-                      onClick={() => {
-                        setSelected1(opt);
-                        setSearchValue1("");
-                        setOpen1(false);
-                      }}
-                      className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
-                    >
-                      {opt}
-                    </li>
-                  ))
-                ) : (
-                  <li className="p-3 text-gray-400">
-                    No results found
-                  </li>
-                )}
-              </motion.ul>
+              <main className='border border-[#CDD5DF] border-t-0 '>
+                <section className='px-4 py-2'>
+                  <input
+                    type="text"
+                    placeholder={t("Search")}
+                    className="w-full h-10 px-3 text-sm border border-[#C8C8C8] rounded-3px outline-none focus:border-primary text-[#364152] placeholder:text-[#9A9A9A]"
+                  />
+
+                  <div className='flex justify-between mt-3'>
+                    <div className=' font-medium'>
+                      <p className='text-[#364152] text-sm '>تنظيف البشرة</p>
+                    </div>
+                    <input type="checkbox" className={inputClassName2} />
+                  </div>
+                  <hr className="border-px border-[#CDD5DF] my-2" />
+                </section>
+                
+              
+              </main>
             )}
           </AnimatePresence>
         </div>
