@@ -369,5 +369,10 @@ export const getteam = async (params = {}) => {
   return response.data;
 }
 
+export const getEditDetails = async(id)=>{
+  const response = await API.get (`/provider/beauty-salons/services/${id}`)
+  return response.data
+}
+
 
 
