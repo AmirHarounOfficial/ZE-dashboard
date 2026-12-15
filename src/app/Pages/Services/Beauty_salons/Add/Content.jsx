@@ -245,66 +245,39 @@ function Content() {
 
         <AnimatePresence>
           {open2 && (
-            <motion.ul
-              variants={dropdownVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              className="absolute top-full left-0 w-full bg-white border border-[#CDD5DF] rounded-3px shadow-md z-50 max-h-48 overflow-y-auto mt-1"
-            >
-              {filteredOptions2.length > 0 ? (
-                filteredOptions2.map((opt) => (
-                  <li
-                    key={opt}
-                    onClick={() => {
-                      setSelected2(opt);
-                      setSearchValue2("");
-                      setOpen2(false);
-                    }}
-                    className="p-3 hover:bg-[#F5F5F5] cursor-pointer transition-colors duration-150"
-                  >
-                    {opt}
-                  </li>
-                ))
-              ) : (
-                <li className="p-3 text-gray-400">
-                  No results found
-                </li>
-              )}
-            </motion.ul>
+            <main className='border border-[#CDD5DF] border-t-0 '>
+              <section className='px-4 py-2'>
+                <input 
+                  type="text" 
+                  className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
+                  placeholder={t('Search')}
+                />
+
+                <header className='flex justify-between mt-2'>
+                  <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
+                  <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>تم الاختيار</p>
+                </header>
+
+                <div className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150'>
+                  <div className='text-sm'>
+                    <h1 className='text-[#364152] font-medium'>سارة السيد</h1>
+                    <h3 className='text-primary font-normal'>كبيرة مصففي الشعر</h3>
+                  </div>
+
+                  <div className='flex items-center'>
+                    <input type="checkbox" className={inputClassName2}/>
+                  </div>
+                </div>
+
+                <div className="border border-[#E3E8EF] my-2" />
+              </section> 
+                
+            </main>
           )}
         </AnimatePresence>
       </motion.div>
 
-      {/* Selected staff */}
-      <motion.section
-        variants={sectionVariants}
-        className='border border-[#C8C8C8] p-3 rounded-3px transition-shadow duration-200 hover:shadow-xs'
-      >
-        <input 
-          type="text" 
-          className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
-          placeholder={t('Search')}
-        />
-
-        <header className='flex justify-between mt-2'>
-          <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
-          <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>تم الاختيار</p>
-        </header>
-
-        <div className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150'>
-          <div className='text-sm'>
-            <h1 className='text-[#364152] font-medium'>سارة السيد</h1>
-            <h3 className='text-primary font-normal'>كبيرة مصففي الشعر</h3>
-          </div>
-
-          <div className='flex items-center'>
-            <input type="checkbox" className={inputClassName2}/>
-          </div>
-        </div>
-
-        <div className="border border-[#E3E8EF] my-2" />
-      </motion.section>
+    
     </motion.main>
   )
 }
