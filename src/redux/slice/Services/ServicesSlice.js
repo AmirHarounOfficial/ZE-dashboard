@@ -663,11 +663,12 @@ export const getSericesSalonThunk = createAsyncThunk(
   }
 );
 
-export const getcatalogThunk = createAsyncThunk('services/getcatalog',
-  async(_ , {rejectWithValue})=>{
-    try{
-      const response = await getcatalog()
-      return response.data
+export const getcatalogThunk = createAsyncThunk(
+  'services/getcatalog',
+  async (params = {}, { rejectWithValue }) => {
+    try {
+      const response = await getcatalog(params);
+      return response.data;
     } catch (error) {
       return rejectWithValue(error.response?.data || error.message);
     }

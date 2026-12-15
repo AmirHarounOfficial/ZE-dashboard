@@ -37,17 +37,14 @@ const dropdownVariants = {
   },
 };
 
-function Content() {
+function Content({getcatalog, search = "", setSearch}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
   const [selected1, setSelected1] = useState(null);
   const [searchValue1, setSearchValue1] = useState("");
   const dropdownRef1 = useRef(null);
-  const optionCustomer = ["1", "2"];
-  const filteredOptions = optionCustomer.filter((opt) =>
-    opt.toLowerCase().includes(searchValue1.toLowerCase())
-  );
+
 
   const [open2, setOpen2] = useState(false);
   const [selected2, setSelected2] = useState(null);
@@ -64,13 +61,31 @@ function Content() {
       if (dropdownRef2.current && !dropdownRef2.current.contains(event.target)) { setOpen2(false); }
     };
     document.addEventListener("mousedown", handleClickOutside);
-    return () => {
+    const handleSelectCatalog = (cat) => {
+    const isAlreadySelected = selected1?.id === cat?.id;
+    setSelected1(isAlreadySelected ? null : cat);
+    setSearchValue1("");
+    if (!isAlreadySelected) {
+      setOpen1(false);
+    }
+  };
+
+  return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
 
   const inputClassName = "w-4 h-4 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative transition-colors duration-150 checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
   const inputClassName2 = "w-5 h-5 appearance-none border border-gray-300 rounded-3px bg-white cursor-pointer relative transition-colors duration-150 checked:bg-[var(--color-primary)] checked:border-[var(--color-primary)] after:absolute after:hidden checked:after:block checked:after:content-['✓'] checked:after:text-white checked:after:text-xs checked:after:font-bold checked:after:top-1/2 checked:after:left-1/2 checked:after:-translate-x-1/2 checked:after:-translate-y-1/2";
+
+  const handleSelectCatalog = (cat) => {
+    const isAlreadySelected = selected1?.id === cat?.id;
+    setSelected1(isAlreadySelected ? null : cat);
+    setSearchValue1("");
+    if (!isAlreadySelected) {
+      setOpen1(false);
+    }
+  };
 
   return (
     <motion.main
@@ -90,10 +105,11 @@ function Content() {
             <input
               type="text"
               placeholder={t("Service name")}
-              value={searchValue1 || selected1 || ""}
+              value={searchValue1 || selected1?.name || ""}
               onClick={() => setOpen1(true)}
               onChange={(e) => {
                 setSearchValue1(e.target.value);
+                setSearch?.(e.target.value);
                 setOpen1(true);
                 setSelected1(null);
               }}
@@ -114,21 +130,38 @@ function Content() {
 
           <AnimatePresence>
             {open1 && (
-              <main className='border border-[#CDD5DF] border-t-0 '>
+              <main className='border border-[#CDD5DF] border-t-0 h-50 overflow-y-auto'>
                 <section className='px-4 py-2'>
                   <input
                     type="text"
                     placeholder={t("Search")}
+                    value={search}
+                    onChange={(e) => setSearch?.(e.target.value)}
                     className="w-full h-10 px-3 text-sm border border-[#C8C8C8] rounded-3px outline-none focus:border-primary text-[#364152] placeholder:text-[#9A9A9A]"
                   />
-
-                  <div className='flex justify-between mt-3'>
-                    <div className=' font-medium'>
-                      <p className='text-[#364152] text-sm '>تنظيف البشرة</p>
-                    </div>
-                    <input type="checkbox" className={inputClassName2} />
-                  </div>
-                  <hr className="border-px border-[#CDD5DF] my-2" />
+                  {getcatalog?.catalog?.map((cat) => {
+                    const isSelected = selected1?.id === cat?.id;
+                    return (
+                      <main key={cat?.id}>
+                        <div
+                          onClick={() => handleSelectCatalog(cat)}
+                          className='flex justify-between mt-3 cursor-pointer'
+                        >
+                          <div className='font-medium'>
+                            <p className='text-[#364152] text-sm'>{cat?.name}</p>
+                          </div>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            readOnly
+                            className={inputClassName2}
+                          />
+                        </div>
+                        <hr className="border-px border-[#CDD5DF] my-2" />
+                      </main>
+                    );
+                  })}
+                  
                 </section>
                 
               

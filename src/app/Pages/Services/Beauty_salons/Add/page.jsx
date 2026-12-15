@@ -1,12 +1,25 @@
 'use client'
 import { Dialog } from '@mui/material'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
+import { useDispatch, useSelector } from 'react-redux'
+import { getcatalogThunk } from '@/redux/slice/Services/ServicesSlice'
 
 function AddPage({open , setOpen}) {
   const {t} = useTranslation()
+
+  //api
+  const [search, setSearch] = useState('')
+  const dispatch = useDispatch()
+  const {getcatalog} = useSelector((state)=>state.services)
+  useEffect(()=>{
+    const timer = setTimeout(() => {
+      dispatch(getcatalogThunk({ search }))
+    }, 300)
+    return () => clearTimeout(timer)
+  },[dispatch, search])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -45,7 +58,7 @@ function AddPage({open , setOpen}) {
 
         <div className="border border-[#E3E8EF] my-4" />
         <div className='px-6 '>
-          <Content />
+          <Content getcatalog={getcatalog} search={search} setSearch={setSearch} />
         </div>
 
         <div className="border border-[#E3E8EF] my-4" />
