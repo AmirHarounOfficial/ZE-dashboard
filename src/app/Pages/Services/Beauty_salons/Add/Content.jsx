@@ -37,7 +37,7 @@ const dropdownVariants = {
   },
 };
 
-function Content({getcatalog, search = "", setSearch}) {
+function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
@@ -47,13 +47,20 @@ function Content({getcatalog, search = "", setSearch}) {
 
 
   const [open2, setOpen2] = useState(false);
-  const [selected2, setSelected2] = useState(null);
+  const [selected2, setSelected2] = useState([]);
   const [searchValue2, setSearchValue2] = useState("");
   const dropdownRef2 = useRef(null);
-  const optionCustomer2 = ["1", "2"];
-  const filteredOptions2 = optionCustomer2.filter((opt) =>
-    opt.toLowerCase().includes(searchValue2.toLowerCase())
-  );
+  const teamList = Array.isArray(getteam)
+    ? getteam
+    : getteam?.team || getteam?.stylists || getteam?.members || getteam?.data || [];
+
+  const handleToggleStaff = (member) => {
+    setSelected2((prev) => {
+      const exists = prev.some((s) => s?.id === member?.id);
+      return exists ? prev.filter((s) => s?.id !== member?.id) : [...prev, member];
+    });
+    setSearchValue2("");
+  };
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -254,12 +261,12 @@ function Content({getcatalog, search = "", setSearch}) {
           <input
             type="text"
             placeholder={t("Staff selection")}
-            value={searchValue2 || selected2 || ""}
+            value={searchValue2 || (selected2.length > 0 ? selected2.map((s) => s?.name).join('، ') : "")}
             onClick={() => setOpen2(true)}
             onChange={(e) => {
               setSearchValue2(e.target.value);
+              setTeamSearch?.(e.target.value);
               setOpen2(true);
-              setSelected2(null);
             }}
             className="w-full h-11 p-3 border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
           />
@@ -278,31 +285,52 @@ function Content({getcatalog, search = "", setSearch}) {
 
         <AnimatePresence>
           {open2 && (
-            <main className='border border-[#CDD5DF] border-t-0 '>
+            <main className='border border-[#CDD5DF] border-t-0 h-50 overflow-y-auto'>
               <section className='px-4 py-2'>
                 <input 
                   type="text" 
+                  value={teamSearch}
+                  onChange={(e) => setTeamSearch?.(e.target.value)}
                   className='border border-[#C8C8C8] focus:border-primary bg-white px-2 h-8 w-full rounded-3px placeholder:text-xs outline-none transition-colors duration-200' 
                   placeholder={t('Search')}
                 />
 
                 <header className='flex justify-between mt-2'>
                   <h1 className='text-[#364152] text-sm font-medium'>{t('Selected staff')}</h1>
-                  <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>تم الاختيار</p>
+                  {selected2.length > 0 && (
+                    <p className='w-fit px-2 py-1 border border-[#34C759] bg-[#E8FFEE] text-[#34C759] text-xs font-normal rounded-full transition-transform duration-150 hover:scale-105'>
+                      تم الاختيار ({selected2.length})
+                    </p>
+                  )}
                 </header>
 
-                <div className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150'>
-                  <div className='text-sm'>
-                    <h1 className='text-[#364152] font-medium'>سارة السيد</h1>
-                    <h3 className='text-primary font-normal'>كبيرة مصففي الشعر</h3>
-                  </div>
+                {teamList.map((member) => {
+                  const isSelected = selected2.some((s) => s?.id === member?.id);
+                  return (
+                    <div key={member?.id}>
+                      <div
+                        onClick={() => handleToggleStaff(member)}
+                        className='flex justify-between mt-2 rounded-3px p-1.5 -mx-1.5 hover:bg-gray-50 transition-colors duration-150 cursor-pointer'
+                      >
+                        <div className='text-sm'>
+                          <h1 className='text-[#364152] font-medium'>{member?.name}</h1>
+                          <h3 className='text-primary font-normal'>{member?.title || member?.role}</h3>
+                        </div>
 
-                  <div className='flex items-center'>
-                    <input type="checkbox" className={inputClassName2}/>
-                  </div>
-                </div>
+                        <div className='flex items-center'>
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            readOnly
+                            className={inputClassName2}
+                          />
+                        </div>
+                      </div>
 
-                <div className="border border-[#E3E8EF] my-2" />
+                      <div className="border border-[#E3E8EF] my-2" />
+                    </div>
+                  );
+                })}
               </section> 
                 
             </main>

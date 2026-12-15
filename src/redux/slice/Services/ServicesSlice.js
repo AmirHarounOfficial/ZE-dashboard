@@ -676,7 +676,7 @@ export const getcatalogThunk = createAsyncThunk(
 )
 
 export const getteamThunk = createAsyncThunk(
-  'services/getcatalog',
+  'services/getteam',
   async (params = {}, { rejectWithValue }) => {
     try {
       const response = await getteam(params);

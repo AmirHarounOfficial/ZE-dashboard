@@ -5,21 +5,29 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
 import { useDispatch, useSelector } from 'react-redux'
-import { getcatalogThunk } from '@/redux/slice/Services/ServicesSlice'
+import { getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
 
 function EditPage({open , setOpen}) {
   const {t} = useTranslation()
 
   //api
   const [search, setSearch] = useState('')
+  const [teamSearch, setTeamSearch] = useState('')
   const dispatch = useDispatch()
-  const {getcatalog} = useSelector((state)=>state.services)
+  const {getcatalog, getteam} = useSelector((state)=>state.services)
   useEffect(()=>{
     const timer = setTimeout(() => {
       dispatch(getcatalogThunk({ search }))
     }, 300)
     return () => clearTimeout(timer)
   },[dispatch, search])
+
+  useEffect(()=>{
+    const timer = setTimeout(() => {
+      dispatch(getteamThunk({ search: teamSearch }))
+    }, 300)
+    return () => clearTimeout(timer)
+  },[dispatch, teamSearch])
 
   return (
     <MotionConfig reducedMotion="user">
@@ -58,7 +66,14 @@ function EditPage({open , setOpen}) {
 
         <div className="border border-[#E3E8EF] my-4" />
         <div className='px-6 '>
-          <Content getcatalog={getcatalog} search={search} setSearch={setSearch} />
+          <Content
+            getcatalog={getcatalog}
+            search={search}
+            setSearch={setSearch}
+            getteam={getteam}
+            teamSearch={teamSearch}
+            setTeamSearch={setTeamSearch}
+          />
         </div>
 
         <div className="border border-[#E3E8EF] my-4" />
