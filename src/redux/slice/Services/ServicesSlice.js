@@ -1,4 +1,4 @@
-import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon } from "@/redux/api/Services/ServicesApi";
+import { AddService, getAllAreas, getAllServices, getCategories, getmodules, getServiceAnalysisById, getServiceById, updateService, deleteService, getStreetServiceById, getFuelPrices, getActiveFuelTypes, deleteFuelPrice, updateServiceSetting, updateServiceSettingStatus, streetAssistantStatus, createFuelPrice, updateFuelPrice, getAllProperties, changeStatusById, deletePropertyItem, getPropertyTypes, getPropertiesCities, getAllDetails, getPropertyCalendar, getRoomTypes, getBedTypes, getRoomAmenty, getBathRoomTypes, getPropertiesAmenities, addBasicInfo, addLocation, addPropertyDetails, addAmenities, getPoliciesApproved, addPricingPolicies, getPricingPolicies, addAvailabilitySeasons, addMedia, addUnits, getAllDetailsById, addSubmitForReview, getBasicInfo, UpdateBasicInfo, getLocation, getUnits, getPropertyDetails, deleteRoom, deleteBathroom, getMedia, deleteVideo, getAvailabilitySeasons, deleteSeasonalPrice, getSericesSalon, getcatalog } from "@/redux/api/Services/ServicesApi";
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 //Home-Car-****************************************************
@@ -650,7 +650,7 @@ export const deleteSeasonalPriceThunk = createAsyncThunk('services/deleteSeasona
 //************************************************* */
 
 export const getSericesSalonThunk = createAsyncThunk(
-  'request/getSericesSalon',
+  'services/getSericesSalon',
   async (params = {}, { rejectWithValue }) => {
     try {
       const response = await getSericesSalon(params);
@@ -663,6 +663,16 @@ export const getSericesSalonThunk = createAsyncThunk(
   }
 );
 
+export const getcatalogThunk = createAsyncThunk('services/getcatalog',
+  async(_ , {rejectWithValue})=>{
+    try{
+      const response = await getcatalog()
+      return response.data
+    } catch (error) {
+      return rejectWithValue(error.response?.data || error.message);
+    }
+  }
+)
 
 
 
@@ -731,6 +741,7 @@ const initialState = {
     getAvailabilitySeasons:null,
 
     getSericesSalon:null,
+    getcatalog:[],
   };
 
 const servicesSlice = createSlice({
@@ -1511,6 +1522,19 @@ const servicesSlice = createSlice({
         state.getSericesSalon = action.payload;
       })
       .addCase(getSericesSalonThunk.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      //getcatalogThunk
+      .addCase(getcatalogThunk.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getcatalogThunk.fulfilled, (state, action) => {
+        state.loading = false;
+        state.getcatalog = action.payload;
+      })
+      .addCase(getcatalogThunk.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })

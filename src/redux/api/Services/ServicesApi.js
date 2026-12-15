@@ -345,3 +345,10 @@ export const getSericesSalon = async (params = {}) => {
   return response.data;
 }
 
+export const getcatalog = async()=>{
+  const response = await API.get('/provider/beauty-salons/services/catalog')
+  return response.data
+}
+
+
+
