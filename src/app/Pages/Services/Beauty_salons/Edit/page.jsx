@@ -5,9 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { motion, MotionConfig } from 'framer-motion'
 import Content from './Content'
 import { useDispatch, useSelector } from 'react-redux'
-import { getbranchesThunk, getcatalogThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
+import { getbranchesThunk, getcatalogThunk, getEditDetailsThunk, getteamThunk } from '@/redux/slice/Services/ServicesSlice'
 
-function EditPage({open , setOpen}) {
+function EditPage({open , setOpen ,id}) {
   const {t} = useTranslation()
 
   //api
@@ -32,6 +32,15 @@ function EditPage({open , setOpen}) {
   useEffect(()=>{
     dispatch(getbranchesThunk())
   },[dispatch])
+
+  useEffect(()=>{
+    if(id){
+      dispatch(getEditDetailsThunk(id))
+    }
+  },[dispatch , id])
+
+  console.log('id' , id);
+
 
   return (
     <MotionConfig reducedMotion="user">

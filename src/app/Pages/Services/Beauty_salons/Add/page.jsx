@@ -33,7 +33,6 @@ function AddPage({open , setOpen}) {
   useEffect(()=>{
     dispatch(getbranchesThunk())
   },[dispatch])
-  console.log('getbranches' , getbranches);
 
   const initialFormData = {
     salon_id: 1,
@@ -83,7 +82,6 @@ function AddPage({open , setOpen}) {
     }
   };
 
-console.log('formData' , formData);
 
   return (
     <MotionConfig reducedMotion="user">
