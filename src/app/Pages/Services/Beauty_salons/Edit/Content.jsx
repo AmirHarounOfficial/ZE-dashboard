@@ -93,6 +93,13 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
     }
   };
 
+  const [selectedGender, setSelectedGender] = useState(" ");
+  const options = [
+    { value: "men", label: "men" },
+    { value: "women", label: "women" },
+    { value: "children", label: "children" },
+  ];
+
   return (
     <motion.main
       variants={containerVariants}
@@ -180,7 +187,35 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
         </p>
       </motion.section>
 
-      {/* Classification & Category */}
+      {/* gender */}
+      <section className="grid grid-cols-3 gap-4">
+        {options.map((option) => (
+          <label
+            key={option.value}
+            className={`flex gap-2 border rounded-3px h-10 items-center px-3 cursor-pointer transition-all
+              ${
+                selectedGender === option.value
+                  ? "border-primary bg-primary/10"
+                  : "border-[#CDD5DF] bg-white"
+              }`}
+          >
+            <input
+              type="radio"
+              name="gender"
+              value={option.value}
+              checked={selectedGender === option.value}
+              onChange={() => setSelectedGender(option.value)}
+              className={inputClassName}
+            />
+
+            <h1 className="text-[#364152] text-base font-normal">
+              {t(option.label)}
+            </h1>
+          </label>
+        ))}
+      </section>
+
+      {/* Classification & Category note */}
       <motion.section
         variants={sectionVariants}
         className='border border-primary bg-[#FDF7E8] p-2 rounded-3px transition-all duration-200 hover:shadow-sm'
