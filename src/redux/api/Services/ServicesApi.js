@@ -384,6 +384,11 @@ export const getbranches = async()=>{
   return response.data
 }
 
+export const addServices = async(formData)=>{
+  const response = await API.post(`/provider/beauty-salons/services`, formData)
+  return response.data
+}
+
 
 
 
