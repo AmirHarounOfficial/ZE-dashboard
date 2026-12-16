@@ -93,9 +93,7 @@ function EditPage({open , setOpen ,id}) {
 
   const handleSave = async () => {
     try {
-    
       await dispatch(editServicesThunk({ id, formData})).unwrap();
-
       setFormData(initialFormData);
       setOpen(false);
     } catch (error) {
