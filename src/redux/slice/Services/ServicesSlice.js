@@ -1628,6 +1628,35 @@ const servicesSlice = createSlice({
       })
       .addCase(editServicesThunk.fulfilled, (state, action) => {
         state.loading = false;
+        const updatedService =
+          action.payload?.data?.service ||
+          action.payload?.service ||
+          action.payload?.data;
+        const editedId = action.meta?.arg?.id;
+
+        if (state.getSericesSalon?.services && editedId) {
+          state.getSericesSalon.services = state.getSericesSalon.services.map((service) => {
+            if (service?.id !== editedId) return service;
+            if (updatedService && typeof updatedService === 'object') {
+              return { ...service, ...updatedService };
+            }
+            const argForm = action.meta?.arg?.formData;
+            if (argForm && !(argForm instanceof FormData)) {
+              return {
+                ...service,
+                name: argForm.name_ar || service.name,
+                name_en: argForm.name_en || service.name_en,
+                price: argForm.price ?? service.price,
+                duration_minutes: argForm.duration_minutes ?? service.duration_minutes,
+                is_home_service:
+                  argForm.is_home_service !== undefined
+                    ? Boolean(argForm.is_home_service)
+                    : service.is_home_service,
+              };
+            }
+            return service;
+          });
+        }
       })
       .addCase(editServicesThunk.rejected, (state, action) => {
         state.loading = false;
