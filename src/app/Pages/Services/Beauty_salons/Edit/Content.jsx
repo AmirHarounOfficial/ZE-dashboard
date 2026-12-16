@@ -37,7 +37,7 @@ const dropdownVariants = {
   },
 };
 
-function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch}) {
+function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", setTeamSearch, getbranches}) {
   const {t} = useTranslation()
 
   const [open1, setOpen1] = useState(false);
@@ -63,21 +63,11 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
 
     const [open3, setOpen3] = useState(false);
     const [selected3, setSelected3] = useState(null);
-    const [searchValue3, setSearchValue3] = useState("");
-    const [branchSearch, setBranchSearch] = useState("");
     const dropdownRef3 = useRef(null);
-    const branchOptions = [
-      { id: 1, name: "الفرع الرئيسي" },
-      { id: 2, name: "فرع الرياض" },
-    ];
-    const filteredBranches = branchOptions.filter((branch) =>
-      branch.name.toLowerCase().includes((branchSearch || searchValue3).toLowerCase())
-    );
-  
+
     const handleSelectBranch = (branch) => {
       const isAlreadySelected = selected3?.id === branch?.id;
       setSelected3(isAlreadySelected ? null : branch);
-      setSearchValue3("");
       if (!isAlreadySelected) {
         setOpen3(false);
       }
@@ -462,16 +452,11 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
           <div className="relative flex items-center">
             <input
               type="text"
+              readOnly
               placeholder={t("Select branch")}
-              value={searchValue3 || selected3?.name || ""}
-              onClick={() => setOpen3(true)}
-              onChange={(e) => {
-                setSearchValue3(e.target.value);
-                setBranchSearch(e.target.value);
-                setOpen3(true);
-                setSelected3(null);
-              }}
-              className="w-full h-11 p-3 bg-white border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none transition-colors duration-200"
+              value={selected3?.name || ""}
+              onClick={() => setOpen3((prev) => !prev)}
+              className="w-full h-11 p-3 bg-white border border-[#CDD5DF] focus:border-primary text-sm text-[#7d8d84] rounded-3px outline-none cursor-pointer transition-colors duration-200"
             />
 
             <span
@@ -488,16 +473,9 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
 
           <AnimatePresence>
             {open3 && (
-              <main className='border border-[#CDD5DF] border-t-0 bg-white h-50 overflow-y-auto'>
+              <main className='border border-[#CDD5DF] border-t-0 bg-white h-30 overflow-y-auto'>
                 <section className='px-4 py-2'>
-                  <input
-                    type="text"
-                    placeholder={t("Search")}
-                    value={branchSearch}
-                    onChange={(e) => setBranchSearch(e.target.value)}
-                    className="w-full h-10 px-3 text-sm border border-[#C8C8C8] rounded-3px outline-none focus:border-primary text-[#364152] placeholder:text-[#9A9A9A]"
-                  />
-                  {filteredBranches.map((branch) => {
+                  {getbranches?.branches?.map((branch) => {
                     const isSelected = selected3?.id === branch?.id;
                     return (
                       <main key={branch?.id}>
