@@ -114,6 +114,40 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
     { value: "children", label: "children" },
   ];
 
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const fileInputRef = useRef(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(file);
+    setImagePreview(URL.createObjectURL(file));
+  };
+
+  const handleRemoveImage = (e) => {
+    e.stopPropagation();
+    if (imagePreview) {
+      URL.revokeObjectURL(imagePreview);
+    }
+    setImageFile(null);
+    setImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (imagePreview) {
+        URL.revokeObjectURL(imagePreview);
+      }
+    };
+  }, [imagePreview]);
+
   return (
     <motion.main
       variants={containerVariants}
@@ -251,12 +285,40 @@ function Content({getcatalog, search = "", setSearch, getteam, teamSearch = "", 
       {/* image */}
       <motion.section variants={sectionVariants}>
         <h1 className='text-[#364152] text-base font-medium'>{t('Service image')}</h1>
-        <div className='w-full h-50 mt-2 overflow-hidden rounded-3px'>
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+          className="hidden"
+        />
+        <div
+          onClick={() => fileInputRef.current?.click()}
+          className='group relative w-full h-50 mt-2 overflow-hidden rounded-3px cursor-pointer border border-[#CDD5DF] hover:border-primary transition-colors duration-200'
+        >
+          {imagePreview && (
+            <button
+              type="button"
+              onClick={handleRemoveImage}
+              className="absolute top-2 end-2 z-10 w-8 h-8 rounded-full bg-white/90 hover:bg-red-50 text-[#D92D20] border border-[#F97066]/40 flex items-center justify-center shadow-xs cursor-pointer transition-colors duration-200"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 6h18" />
+                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+              </svg>
+            </button>
+          )}
           <img
-            src="/images/imge background.png"
+            src={imagePreview || "/images/imge background.png"}
             alt=""
-            className='w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-[1.02]'
+            className='w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]'
           />
+          <div className='absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center'>
+            <span className='bg-white/90 text-[#364152] text-sm font-medium px-4 py-2 rounded-3px'>
+              {t('Upload image')}
+            </span>
+          </div>
         </div>
       </motion.section>
 
