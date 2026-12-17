@@ -3,23 +3,6 @@ import { AnimatePresence , motion} from 'framer-motion';
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.04,
-    },
-  },
-};
-
-const sectionVariants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.24, ease: 'easeOut' },
-  },
-};
 
 
 function Content() {
@@ -100,7 +83,7 @@ function Content() {
               </div>
             </div>
 
-            <motion.div variants={sectionVariants}>
+            <div>
               <div ref={dropdownRef1} className="relative mt-3">
 
                 {/* Main Input */}
@@ -194,7 +177,7 @@ function Content() {
               <p className="text-[#A9A9A9] text-sm font-normal mt-1">
                 {t("The branch manager has the authority to organize shifts, manage the waiting list, and oversee full daily operations.")}
               </p>
-            </motion.div>
+            </div>
 
           </section>
 

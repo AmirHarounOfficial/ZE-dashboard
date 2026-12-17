@@ -1,9 +1,11 @@
 'use client'
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import AddPage from './Add/page'
 
 function Title() {
   const {t} = useTranslation()
+  const [openAdd , setOpenAdd] = useState(false)
   return (
     <>
       <header className='flex justify-between'>
@@ -18,12 +20,18 @@ function Title() {
           </h4>
         </div>
 
-        <button className='h-14 bg-primary text-white px-4 text-base font-normal rounded-3px cursor-pointer'>
+        <button 
+          className='h-14 bg-primary text-white px-4 text-base font-normal rounded-3px cursor-pointer'
+          onClick={()=>setOpenAdd(true)}
+        >
           {t('Adding a new branch')}
         </button>
 
 
       </header>
+
+
+      <AddPage open={openAdd} setOpen={setOpenAdd}/>
       
     </>
   )
