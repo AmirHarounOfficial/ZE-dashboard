@@ -199,19 +199,27 @@ function Content() {
           </section>
 
           {/* btn */}
-          <section className='flex gap-4'>
-            {variable === 0 && (
-              <button
-                type="button"
-                onClick={() => setVariable(1)}
-                className='border border-[#EAEAEA] bg-[#EAEAEA] text-[#A8A8A8] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'
-              >
-                {t('Set as active')}
+          <section className='flex justify-between'>
+            <div className='flex gap-4'>
+              {variable === 0 && (
+                <button
+                  type="button"
+                  onClick={() => setVariable(1)}
+                  className='border border-[#EAEAEA] bg-[#EAEAEA] text-[#A8A8A8] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'
+                >
+                  {t('Set as active')}
+                </button>
+              )}
+              <button className='border border-primary bg-[#FAEFD1] text-primary text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Working hours')}</button>
+              <button className='border border-[#4B9A5E] bg-[#E7FFED] text-[#4B9A5E] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Delivery fees')}</button>
+            </div>
+            <div>
+              <button className='flex gap-2 cursor-pointer'>
+                <span><img src="/images/icons/EditYellow.svg" alt="" /></span>
+                <h4 className='text-primary text-base font-medium'>{t('Edit Branch')}</h4>
               </button>
-            )}
-            <button className='border border-primary bg-[#FAEFD1] text-primary text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Working hours')}</button>
-            <button className='border border-[#4B9A5E] bg-[#E7FFED] text-[#4B9A5E] text-sm font-normal h-10 px-4 rounded-3px cursor-pointer'>{t('Delivery fees')}</button>
 
+            </div>
           </section>
 
         </article>
